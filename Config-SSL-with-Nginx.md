@@ -7,14 +7,30 @@
 ## Config new subdomain
 ***Create dns record***
 1. Access DNS management
-2.  Add record (host: SUB_DOMAIN, type: A, TTL: default, value: 112.197.2.168)
+2.  Add record (host: SUB_DOMAIN, type: A, TTL: default, value: xxx.xxx.xxx.xxx)
 
 ***Config nginx subdomain***
-1. SSH Server
-2. ```cp /etc/nginx/conf.d/jenkins.doanphan.com.conf /etc/nginx/conf.d/SUB_DOMAIN.doanphan.com.conf```
-3. Change ```server_name jenkins.doanphan.com;``` to ```server_name subdomain.doanphan.com;``` (2 places)
-4. Change ```proxy_pass "http://127.0.0.1:8080"``` to ```proxy_pass "http://127.0.0.1:SUB_DOMAIN_PORT"```
-5. ```systemctl restart nginx```
+1. SSH Server 
+2. Open nginx.conf ```nano /etc/nginx/nginx.conf```
+3. Copy ```server {...}``` block
+3. Redirect to ```cd /etc/nginx/conf.d```
+4. Create config file ```touch SUB_DOMAIN.doanphan.com.conf``` 
+5. Paste copied ```server {...}``` and set server_name value to _SUB_DOMAIN.doanphan.com_
+6. Then add ```location / { proxy_pass http://localhost:SUB_DOMAIN_PORT; }``` and close file
+7. Content will like below
+```
+server {
+      ...
+
+      server_name  SUB_DOMAIN.doanphan.com;
+      location / {
+              proxy_pass localhost:SUB_DOMAIN_PORT;
+      }
+
+      ...
+}
+```
+8. Restart Nginx ```systemctl restart nginx```
 
 ***Enjoy subdomain.amuletstore.net
 
@@ -24,15 +40,7 @@
 
 First of all, stop nginx ```sudo service nginx stop```
 
-## For `amuletstore.net`
+Then perform ```sudo certbot --nginx```, remember read command's content.
 
-The bellow command using for nginx
-```sudo certbot renew --nginx --preferred-challenges=http```
-
-## For `*.amuletstore.net`
-```certbot certonly --manual -d '*.amuletstore.net'```
-
-Add new DNS record(info in above command) to Matbao
-
-Start nginx ```sudo service nginx start```
+Final restart nginx ```sudo service nginx start```
 
