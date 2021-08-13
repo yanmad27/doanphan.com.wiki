@@ -11,8 +11,8 @@
 
 ***Config nginx subdomain***
 1. SSH Server
-2. ```cp /etc/nginx/conf.d/jenkins.amuletstore.net.conf /etc/nginx/conf.d/SUB_DOMAIN.amuletstore.net.conf```
-3. Change ```server_name jenkins.amuletstore.net;``` to ```server_name subdomain.amuletstore.net;``` (2 places)
+2. ```cp /etc/nginx/conf.d/jenkins.doanphan.com.conf /etc/nginx/conf.d/SUB_DOMAIN.doanphan.com.conf```
+3. Change ```server_name jenkins.doanphan.com;``` to ```server_name subdomain.doanphan.com;``` (2 places)
 4. Change ```proxy_pass "http://127.0.0.1:8080"``` to ```proxy_pass "http://127.0.0.1:SUB_DOMAIN_PORT"```
 5. ```systemctl restart nginx```
 
