@@ -15,22 +15,23 @@
 3. Copy ```server {...}``` block
 3. Redirect to ```cd /etc/nginx/conf.d```
 4. Create config file ```touch SUB_DOMAIN.doanphan.com.conf``` 
-5. Paste copied ```server {...}``` and set server_name value to _SUB_DOMAIN.doanphan.com_
-6. Then add ```location / { proxy_pass http://localhost:SUB_DOMAIN_PORT; }``` and close file
-7. Content will like below
+5. Paste copied ```server {...}```
+6. Make content like below
 ```
 server {
       ...
 
       server_name  SUB_DOMAIN.doanphan.com;
       location / {
+              proxy_set_header Host $host;
+              proxy_redirect off;
               proxy_pass localhost:SUB_DOMAIN_PORT;
       }
 
       ...
 }
 ```
-8. Restart Nginx ```systemctl restart nginx```
+7. Restart Nginx ```systemctl restart nginx```
 
 ***Enjoy subdomain.amuletstore.net
 
